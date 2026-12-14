@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>i-detect Signal Map</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: white; }
+    iframe { border: 0; position: absolute; top: 50%; left: 50%; width: 1440px; height: 810px;
+      transform-origin: center; transform: translate(-50%, -50%) scale(var(--fit,1)); }
+  </style>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <iframe id="map" title="Arizona ZIP code review with simulated reports" src="./index.html" referrerpolicy="no-referrer"></iframe>
+  <script>
+    // Keep the complete dashboard visible even while PowerPoint resizes a slide.
+    const map = document.getElementById("map");
+    function fit() {
+      const scale = Math.min(window.innerWidth / 1440, window.innerHeight / 810);
+      document.documentElement.style.setProperty("--fit", String(scale));
+    }
+    function compact() {
+      const doc = map.contentDocument;
+      if (!doc || !doc.querySelector(".mainframe") || doc.querySelector("#slide-fit")) return;
+      const style = doc.createElement("style");
+      style.id = "slide-fit";
+      style.textContent = ".mainframe{grid-template-rows:554px 62px} .toolrow{padding:10px 0} header{padding-right:56px} footer{padding:1px 0} .heading h1{font-size:33px}";
+      doc.head.appendChild(style);
+      fit();
+    }
+    window.addEventListener("resize", fit);
+    map.addEventListener("load", compact);
+    fit();
+    compact();
+    if (window.Office) Office.onReady(fit);
+  </script>
+</body>
+</html>

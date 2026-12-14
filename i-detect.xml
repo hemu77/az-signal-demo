@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ContentApp">
+  <Id>0c3f38a2-6a60-4b44-8947-807a9658399e</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>hemu77</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="i-detect Signal Map"/>
+  <Description DefaultValue="Explore a simulation of symptoms reported in Arizona ZIP codes. No access to the contents of your presentation is required."/>
+  <IconUrl DefaultValue="https://hemu77.github.io/az-signal-demo/icon.png"/>
+  <SupportUrl DefaultValue="https://github.com/hemu77/az-signal-demo"/>
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://hemu77.github.io/az-signal-demo/office.html"/>
+    <RequestedWidth>960</RequestedWidth>
+    <RequestedHeight>540</RequestedHeight>
+  </DefaultSettings>
+  <Permissions>Restricted</Permissions>
+</OfficeApp>
